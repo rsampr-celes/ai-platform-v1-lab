@@ -1,0 +1,22 @@
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+
+# Postman Cloud workspace metadata (local only)
+.postman/

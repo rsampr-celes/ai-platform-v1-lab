@@ -1,0 +1,10 @@
+$kind: collection
+id: ai-platform-v1-lab-gateway
+name: AI Platform v1 Lab — AI Gateway
+description: Local & Cloud Run guardrail test suite for ai-gateway (http://127.0.0.1:8091). Change the collection variable 'base_url' to point at Cloud Run later.
+variables:
+  base_url: http://127.0.0.1:8091
+  cloud_base_url: https://ai-gateway-<your-service-hash>-lz.a.run.app
+  gcp_id_token: ""
+  agent_id: sample-support-agent
+  owner: internal-it

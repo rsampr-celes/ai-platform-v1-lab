@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base_url}}/health"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.test('Service is ai-gateway', () => pm.expect(json.service).to.eql('ai-gateway'));
+    language: text/javascript
+order: 1000

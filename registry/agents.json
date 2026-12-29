@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "platform": "ai-platform-v1-lab",
+  "region": "europe-north1",
+  "updated_at": "2026-12-28",
+  "agents": [
+    {
+      "agent_id": "sample-support-agent",
+      "display_name": "Runtime - Sample FastAPI Agent",
+      "owner": "internal-it",
+      "service_account": "sa-runtime-agent-sample@<your-gcp-project-id>.iam.gserviceaccount.com",
+      "runtime": "cloud-run",
+      "service_name": "runtime-agent-sample",
+      "connections": ["ai-gateway", "mcp-crm-write"],
+      "allowed_tools": ["crm_search_contacts", "crm_upsert_contact (HITL required)"],
+      "monthly_budget_eur": 5,
+      "alert_channel": "cloud-logging:owner=internal-it",
+      "status": "active"
+    },
+    {
+      "agent_id": "n8n-workflows",
+      "display_name": "Runtime - n8n Workflows",
+      "owner": "internal-it",
+      "service_account": "sa-runtime-n8n@<your-gcp-project-id>.iam.gserviceaccount.com",
+      "runtime": "cloud-run (planned)",
+      "service_name": "runtime-n8n",
+      "connections": ["ai-gateway", "mcp-crm-write"],
+      "allowed_tools": ["crm_search_contacts", "crm_upsert_contact (HITL required)"],
+      "monthly_budget_eur": 5,
+      "alert_channel": "cloud-logging:owner=internal-it",
+      "status": "identity-ready"
+    }
+  ]
+}

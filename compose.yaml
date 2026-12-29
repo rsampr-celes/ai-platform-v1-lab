@@ -1,0 +1,66 @@
+name: ai-platform-v1-lab
+
+services:
+  ai-gateway:
+    build: ./ai-gateway
+    image: ai-gateway:v1-lab
+    ports:
+      - "127.0.0.1:8091:8080"
+    environment:
+      GATEWAY_MODE: mock
+      GCP_PROJECT_ID: your-gcp-project-id
+      VERTEX_LOCATION: europe-west1
+      LLM_PROVIDER_KEY: local-placeholder-not-a-real-key
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - ai-platform-net
+
+  mcp-crm-write:
+    profiles: ["full"]
+    build: ./mcp-crm-write
+    image: mcp-crm-write:v1-lab
+    ports:
+      - "127.0.0.1:8092:8080"
+    environment:
+      CRM_API_KEY: local-sandbox-crm-token-not-real
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - ai-platform-net
+
+  runtime-agent-sample:
+    profiles: ["full"]
+    build: ./runtime-agent-sample
+    image: runtime-agent-sample:v1-lab
+    ports:
+      - "127.0.0.1:8093:8080"
+    environment:
+      AGENT_ID: sample-support-agent
+      OWNER: internal-it
+      AI_GATEWAY_URL: http://ai-gateway:8080
+      MCP_CRM_URL: http://mcp-crm-write:8080
+      USE_METADATA_ID_TOKEN: "false"
+    # Zero LLM keys and zero CRM secrets passed to the agent container
+    depends_on:
+      ai-gateway:
+        condition: service_healthy
+      mcp-crm-write:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - ai-platform-net
+
+networks:
+  ai-platform-net:
+    driver: bridge
